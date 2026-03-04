@@ -1,0 +1,253 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.5rem;
+
+    /* Brand palette tokens (raw L C H — no oklch() wrapper) */
+    /* Deep Navy  #0B1F3A */
+    --navy:       0.215 0.062 243;
+    /* Warm Gold  #D4A017 */
+    --gold:       0.71  0.145 76;
+    /* Gold hover #B88A14 */
+    --gold-hover: 0.615 0.13  76;
+    /* Charcoal   #1E1E1E */
+    --charcoal:   0.18  0     0;
+    /* Off-White  #F5F7FA */
+    --off-white:  0.97  0.006 255;
+    /* Soft Gray  #E6EAF0 */
+    --soft-gray:  0.93  0.01  255;
+
+    /* shadcn semantic tokens */
+    --background: 1 0 0;
+    --foreground: 0.18 0 0;
+    --card: 1 0 0;
+    --card-foreground: 0.18 0 0;
+    --popover: 1 0 0;
+    --popover-foreground: 0.18 0 0;
+    --primary: 0.215 0.062 243;
+    --primary-foreground: 1 0 0;
+    --secondary: 0.97 0.006 255;
+    --secondary-foreground: 0.215 0.062 243;
+    --muted: 0.97 0.006 255;
+    --muted-foreground: 0.46 0 0;
+    --accent: 0.71 0.145 76;
+    --accent-foreground: 1 0 0;
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+    --border: 0.93 0.01 255;
+    --input: 0.93 0.01 255;
+    --ring: 0.215 0.062 243;
+    --chart-1: 0.71 0.145 76;
+    --chart-2: 0.215 0.062 243;
+    --chart-3: 0.6 0.118 184.704;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+    --sidebar: 0.97 0.006 255;
+    --sidebar-foreground: 0.18 0 0;
+    --sidebar-primary: 0.215 0.062 243;
+    --sidebar-primary-foreground: 1 0 0;
+    --sidebar-accent: 0.93 0.01 255;
+    --sidebar-accent-foreground: 0.215 0.062 243;
+    --sidebar-border: 0.93 0.01 255;
+    --sidebar-ring: 0.215 0.062 243;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Montserrat', sans-serif;
+    line-height: 1.15;
+  }
+
+  h1 { font-weight: 700; }
+  h2 { font-weight: 600; }
+  h3 { font-weight: 600; }
+}
+
+@layer components {
+  /* Primary CTA button */
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: oklch(var(--gold));
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 14px 28px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-primary:hover {
+    background-color: oklch(var(--gold-hover));
+    box-shadow: 0 6px 20px oklch(var(--gold) / 0.35);
+    transform: translateY(-1px);
+  }
+
+  /* Secondary outline button */
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: oklch(var(--gold));
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 13px 27px;
+    border-radius: 8px;
+    border: 2px solid oklch(var(--gold));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-secondary:hover {
+    background-color: oklch(var(--gold));
+    color: #fff;
+    box-shadow: 0 6px 20px oklch(var(--gold) / 0.3);
+    transform: translateY(-1px);
+  }
+
+  /* White outline button (for dark backgrounds) */
+  .btn-outline-white {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-color: transparent;
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9375rem;
+    padding: 13px 27px;
+    border-radius: 8px;
+    border: 2px solid oklch(var(--gold));
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+  .btn-outline-white:hover {
+    background-color: oklch(var(--gold));
+    color: #fff;
+    transform: translateY(-1px);
+  }
+
+  /* Section container */
+  .section-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+
+  /* Fade-up scroll animation */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.35s ease, transform 0.35s ease;
+  }
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Card hover lift */
+  .card-lift {
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px oklch(var(--navy) / 0.13);
+  }
+
+  /* Gold underline accent for headings */
+  .heading-accent {
+    position: relative;
+    padding-bottom: 0.75rem;
+  }
+  .heading-accent::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 56px;
+    height: 4px;
+    background-color: oklch(var(--gold));
+    border-radius: 2px;
+  }
+  .heading-accent-center::after {
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  /* Gold number stat */
+  .stat-number {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    color: oklch(var(--gold));
+    line-height: 1;
+  }
+
+  /* Timeline gold dot */
+  .timeline-dot {
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: 50%;
+    background-color: oklch(var(--gold));
+    color: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    box-shadow: 0 0 0 4px oklch(var(--gold) / 0.18);
+  }
+
+  /* FAQ accordion gold icon */
+  .accordion-gold [data-state="open"] svg { color: oklch(var(--gold)); }
+
+  /* Navy gradient band */
+  .navy-gradient {
+    background: linear-gradient(135deg, oklch(var(--navy)) 0%, oklch(0.19 0.075 248) 100%);
+  }
+
+  /* Input field style */
+  .form-input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 1.5px solid oklch(var(--soft-gray));
+    border-radius: 6px;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.9375rem;
+    color: oklch(var(--charcoal));
+    background: #fff;
+    transition: border-color 0.2s;
+    outline: none;
+  }
+  .form-input:focus {
+    border-color: oklch(var(--gold));
+    box-shadow: 0 0 0 3px oklch(var(--gold) / 0.15);
+  }
+  .form-input::placeholder { color: oklch(0.6 0 0); }
+}
