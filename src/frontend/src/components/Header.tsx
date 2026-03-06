@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 const navLinks = [
   { label: "Home", to: "/" },
   { label: "Services", to: "/services" },
+  { label: "Speaking", to: "/speaking-engagement-booking" },
   { label: "Process", to: "/process" },
   { label: "Results", to: "/results" },
   { label: "Compare", to: "/podcast-booking-agency-vs-ai-platforms" },

@@ -13,6 +13,7 @@ import HomePage from "./pages/HomePage";
 import ProcessPage from "./pages/ProcessPage";
 import ResultsPage from "./pages/ResultsPage";
 import ServicesPage from "./pages/ServicesPage";
+import SpeakingEngagementBookingPage from "./pages/SpeakingEngagementBookingPage";
 
 // ---- TanStack Router tree ----
 import {
@@ -118,6 +119,11 @@ const bookRoute = createRoute({
   path: "/book",
   component: BookPage,
 });
+const speakingRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/speaking-engagement-booking",
+  component: SpeakingEngagementBookingPage,
+});
 const notFoundRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "*",
@@ -135,6 +141,7 @@ const routeTree = rootRoute.addChildren([
   blogPostRoute,
   faqRoute,
   bookRoute,
+  speakingRoute,
   notFoundRoute,
 ]);
 
